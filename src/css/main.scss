@@ -18,6 +18,7 @@ html {
 
 // ===== Base =====
 * { box-sizing: border-box; }
+
 body {
   font-family: 'Inter', sans-serif;
   margin: 0;
@@ -26,7 +27,10 @@ body {
   scroll-behavior: smooth;
   line-height: 1.6;
 }
-h1,h2,h3 { margin-top: 0; }
+
+h1, h2, h3 { 
+  margin-top: 0; 
+}
 
 // ===== Navbar =====
 .site-header {
@@ -113,6 +117,7 @@ h1,h2,h3 { margin-top: 0; }
   background: linear-gradient(#fff, $bg);
 
   .lead { color: $muted; }
+
   .btn {
     display: inline-block;
     margin-top: 1rem;
@@ -131,7 +136,9 @@ h1,h2,h3 { margin-top: 0; }
 }
 
 // Education + Experience stripes use alternating bg
-.alt { background: #f1f5f9; }
+.alt { 
+  background: #f1f5f9; 
+}
 
 // ===== Carousel =====
 .carousel {
@@ -158,10 +165,12 @@ h1,h2,h3 { margin-top: 0; }
     border: 0;
     background: $ink;
     color: white;
-    width: 36px; height: 36px;
+    width: 36px; 
+    height: 36px;
     border-radius: 50%;
     cursor: pointer;
   }
+
   .prev { left: 8px; }
   .next { right: 8px; }
 
@@ -174,29 +183,44 @@ h1,h2,h3 { margin-top: 0; }
     gap: .4rem;
 
     button {
-      width: 10px; height: 10px;
+      width: 10px; 
+      height: 10px;
       border-radius: 50%;
       border: 0;
       background: #cbd5e1;
       cursor: pointer;
+
       &.active { background: $brand; }
     }
   }
 }
 
 // ===== Contact =====
-.center { text-align: center; }
+.center { 
+  text-align: center; 
+}
+
 .social {
   display: flex;
   gap: 1rem;
   justify-content: center;
-  a { color: $ink; font-size: 1.3rem; }
+
+  a { 
+    color: $ink; 
+    font-size: 1.3rem; 
+  }
 }
-footer { text-align: center; padding: 1rem; color: $muted; }
+
+footer { 
+  text-align: center; 
+  padding: 1rem; 
+  color: $muted; 
+}
 
 // ===== Responsive =====
 @media (max-width: 820px) {
   .hamburger { display: block; }
+
   .menu {
     display: none;
     flex-direction: column;
@@ -207,10 +231,11 @@ footer { text-align: center; padding: 1rem; color: $muted; }
     box-shadow: $shadow;
     padding: .5rem;
   }
+
   .menu.open { display: flex; }
 }
 
-
+// ===== Project Slides (backgrounds) =====
 .slide {
   color: white;
   padding: 3rem;
@@ -218,36 +243,53 @@ footer { text-align: center; padding: 1rem; color: $muted; }
   background-size: cover;
   background-position: center;
   background-repeat: repeat;
-  min-height: 320px; // ensures height
+  min-height: 320px; 
   display: flex;
   flex-direction: column;
   justify-content: center;
-
-
 }
 
 .slide1 {
-      h3, li { color: rgb(52, 52, 52) }
-  ul { background: rgba(0,0,0,0.4); padding: 1rem; border-radius: .5rem; }
   background-image: url("../assets/image1.png");
+
+  h3, li { color: rgb(52, 52, 52); }
+
+  ul { 
+    background: rgba(0,0,0,0.4); 
+    padding: 1rem; 
+    border-radius: .5rem; 
+  }
 }
 
 .slide2 {
   background-image: url("../assets/img2.png");
-    h3, li { color: rgb(126, 251, 1) }
-  ul { background: rgba(0,0,0,0.4); padding: 1rem; border-radius: .5rem; }
+
+  h3, li { color: rgb(126, 251, 1); }
+
+  ul { 
+    background: rgba(0,0,0,0.4); 
+    padding: 1rem; 
+    border-radius: .5rem; 
+  }
 }
 
 .slide3 {
   background-image: url("../assets/img3.png");
-      h3, li { color: rgb(235, 214, 228) }
-  ul { background: rgba(0,0,0,0.4); padding: 1rem; border-radius: .5rem; }
+
+  h3, li { color: rgb(235, 214, 228); }
+
+  ul { 
+    background: rgba(0,0,0,0.4); 
+    padding: 1rem; 
+    border-radius: .5rem; 
+  }
 }
 
+// ===== About Section =====
 #about {
   .intro {
-    max-width: 65ch;        // limit line width for readability
-    margin: 0 auto 2rem;    // center intro
+    max-width: 65ch;        
+    margin: 0 auto 2rem;    
     font-size: 1.05rem;
     line-height: 1.6;
     color: $muted;
@@ -267,6 +309,7 @@ footer { text-align: center; padding: 1rem; color: $muted; }
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
+      transition: transform .2s ease, box-shadow .2s ease;
 
       h3 {
         margin-top: 0;
@@ -283,12 +326,105 @@ footer { text-align: center; padding: 1rem; color: $muted; }
         color: $ink;
       }
 
-      // optional subtle hover effect
-      transition: transform .2s ease, box-shadow .2s ease;
       &:hover {
         transform: translateY(-4px);
         box-shadow: 0 6px 16px rgba(0,0,0,0.12);
       }
     }
   }
+}
+
+// ===== Animations =====
+@keyframes fadeUpColor {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+    color: blueviolet;
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(0);
+    color: green;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    color: orangered;
+  }
+}
+
+// Apply animation to hero content
+.hero h1,
+.hero .lead,
+.hero .btn {
+  opacity: 0;
+  animation: fadeUpColor 2.5s ease-out forwards;
+}
+
+// Stagger delays for natural reveal
+.hero h1 {
+  animation-delay: 0.2s;
+}
+
+.hero .lead {
+  animation-delay: 0.5s;
+}
+
+.hero .btn {
+  animation-delay: 0.8s;
+  border: none;           // keep button clean
+  color: white;           // text white for contrast
+  font-weight: 700;
+  padding: .6rem 1rem;
+  border-radius: .5rem;
+  cursor: pointer;
+}
+
+// ===== Background Image Section =====
+.bg-image {
+  background: url("../assets/bg.png") center/cover no-repeat fixed;
+  color: white;
+  text-align: center;
+  padding: 6rem 1rem;
+
+  h2, p { 
+    color: white; 
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6); 
+  }
+}
+
+// ===== Modal =====
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; 
+  left: 0;
+  width: 100%; 
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: .5rem;
+  max-width: 500px;
+  animation: fadeIn .3s ease;
+}
+
+.close {
+  float: right;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+// ===== Video Section =====
+.video {
+  width: 100%;
+  max-width: 800px;
+  border-radius: .5rem;
+  box-shadow: $shadow;
 }

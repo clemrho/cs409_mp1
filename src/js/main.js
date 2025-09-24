@@ -27,7 +27,6 @@ function updateIndicator() {
   indicator.style.width = r.width + "px";
 }
 
-
 const nav = document.querySelector(".nav");
 
 window.addEventListener("scroll", () => {
@@ -55,12 +54,27 @@ function go(i) {
   track.style.transform = `translateX(-${idx*100}%)`;
   dots.querySelectorAll("button").forEach((b,j)=> b.classList.toggle("active", j===idx));
 }
+
 slides.forEach((_,i)=>{
   const b=document.createElement("button");
   b.addEventListener("click",()=>go(i));
   dots.appendChild(b);
 });
+
 prev.addEventListener("click", ()=>go(idx-1));
 next.addEventListener("click", ()=>go(idx+1));
 go(0);
 
+// Modal
+const modal = document.getElementById("modal");
+const openBtn = document.getElementById("openModal");
+const closeBtn = document.getElementById("closeModal");
+
+openBtn.onclick = () => modal.style.display = "flex";
+closeBtn.onclick = () => modal.style.display = "none";
+
+window.onclick = e => {
+  if (e.target === modal) {
+    modal.style.display = "none";
+  }
+};

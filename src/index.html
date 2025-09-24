@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-  <!-- Webpack will inject compiled CSS from main.scss via index.js -->
+  <!-- Webpack will inject compiled CSS -->
 </head>
 <body>
   <!-- Header / Navbar -->
@@ -22,6 +22,9 @@
         <li><a class="nav-link" href="#education">Education</a></li>
         <li><a class="nav-link" href="#experience">Experience</a></li>
         <li><a class="nav-link" href="#projects">Projects</a></li>
+        <li><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li><a class="nav-link" href="#modal-demo">BoringStuff</a></li>
+        <li><a class="nav-link" href="#video">Video</a></li>
         <li><a class="nav-link" href="#contact">Contact</a></li>
         <li class="indicator" aria-hidden="true"></li>
       </ul>
@@ -31,55 +34,52 @@
   <!-- Hero -->
   <section id="hero" class="stripe hero">
     <div class="centered">
-      <h1>Yanze (Clement) Lu</h1>
+      <h1 class="fade-in">Yanze (Clement) Lu</h1>
       <p class="lead">CS &amp; Statistics @ UIUC • Systems, ML Systems, Full-stack</p>
       <a href="#projects" class="btn">See Projects</a>
     </div>
   </section>
 
   <!-- About -->
-<section id="about" class="stripe container">
-  <h2>About</h2>
+  <section id="about" class="stripe container">
+    <h2>About</h2>
+    <p class="intro">
+      I’m passionate about building reasoning-centric LLMs, optimizing distributed ML systems,
+      and turning research ideas into practical tools that run at scale.
+    </p>
 
-  <p class="intro">
-    I’m passionate about building reasoning-centric LLMs, optimizing distributed ML systems,
-    and turning research ideas into practical tools that run at scale.
-  </p>
-
-  <div class="about-grid">
-    <div class="card">
-      <h3>Focus</h3>
-      <p>
-        My focus lies at the intersection of large-scale systems and machine learning. 
-        I work on reasoning LLMs, ML systems, and systems programming, with particular 
-        attention to performance optimization, distributed training strategies, 
-        and reliable serving of large models in real-world environments. 
-      </p>
+    <div class="about-grid">
+      <div class="card">
+        <h3>Focus</h3>
+        <p>
+          My focus lies at the intersection of large-scale systems and machine learning. 
+          I work on reasoning LLMs, ML systems, and systems programming, with particular 
+          attention to performance optimization, distributed training strategies, 
+          and reliable serving of large models in real-world environments. 
+        </p>
+      </div>
+      <div class="card">
+        <h3>What I Do</h3>
+        <p>
+          I design and build retrieval-augmented reasoning pipelines, optimize HPC jobs 
+          for large-scale experiments, and develop efficient model compression and 
+          adaptation strategies such as Quantization-Aware Training (QAT) and LoRA. 
+          Beyond model work, I implement robust backends, APIs, and UI layers to 
+          ensure that research prototypes can be deployed into practical and scalable systems. 
+        </p>
+      </div>
+      <div class="card">
+        <h3>Interests</h3>
+        <p>
+          My interests extend to CUDA programming and AI4Science, where I explore how 
+          domain-specific scientific problems can be accelerated with machine learning. 
+          I am particularly intrigued by the use of parallel computing for 
+          large-scale simulations, as well as the application of AI in areas 
+          such as drug discovery, climate modeling, and computational physics. 
+        </p>
+      </div>
     </div>
-
-    <div class="card">
-      <h3>What I Do</h3>
-      <p>
-        I design and build retrieval-augmented reasoning pipelines, optimize HPC jobs 
-        for large-scale experiments, and develop efficient model compression and 
-        adaptation strategies such as Quantization-Aware Training (QAT) and LoRA. 
-        Beyond model work, I implement robust backends, APIs, and UI layers to 
-        ensure that research prototypes can be deployed into practical and scalable systems. 
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Interests</h3>
-      <p>
-        My interests extend to CUDA programming and AI4Science, where I explore how 
-        domain-specific scientific problems can be accelerated with machine learning. 
-        I am particularly intrigued by the use of parallel computing for 
-        large-scale simulations, as well as the application of AI in areas 
-        such as drug discovery, climate modeling, and computational physics. 
-      </p>
-    </div>
-  </div>
-</section>
+  </section>
 
   <!-- Education -->
   <section id="education" class="stripe alt container">
@@ -101,7 +101,7 @@
       <ul>
         <li>Designed retrieval-augmented reasoning modules with mixtures of scoring chains/trees and reward feedback; tuned RL jobs on HPC.</li>
         <li>Extended hybrid Mamba-Transformer SSMs with test-time scaling on Delta supercomputing; validated multi-step reasoning gains.</li>
-        <li>Optimized serving with compression &amp; low-rank adapters; reduced GPU memory by <strong>28%</strong> and increased throughput by <strong>1.4×</strong> on H200-limited allocations.</li>
+        <li>Optimized serving with compression &amp; low-rank adapters; reduced GPU memory by <strong>28%</strong> and increased throughput by <strong>1.4×</strong>.</li>
       </ul>
     </article>
 
@@ -126,36 +126,31 @@
     </article>
   </section>
 
-  <!-- Projects (Carousel) -->
+  <!-- Projects -->
   <section id="projects" class="stripe alt container">
     <h2>Projects</h2>
-
     <div class="carousel" role="region" aria-label="Project carousel">
       <button class="ctrl prev" aria-label="Previous slide">&lt;</button>
       <div class="track">
         <article class="slide slide1">
-             
           <h3><em>Better than Amazon</em>: RocketMQ High-Concurrency Messaging</h3>
           <ul>
-            <li>E-commerce microservices at <strong>15k+ req/s</strong>, <strong>98.1%</strong> reliability for async workflows.</li>
-            <li>Lamport timestamps for causal ordering; Spring Boot + <strong>MyBatis</strong> + <strong>RocketMQ</strong> cut anomalies by <strong>32%</strong>.</li>
+            <li>E-commerce microservices at <strong>15k+ req/s</strong>, <strong>98.1%</strong> reliability.</li>
+            <li>Lamport timestamps for causal ordering; Spring Boot + MyBatis + RocketMQ cut anomalies by <strong>32%</strong>.</li>
           </ul>
         </article>
-
-
         <article class="slide slide2">
           <h3><em>Magic Server</em>: Socket-based TCP File-Sharing</h3>
           <ul>
-            <li>TCP client + event-driven server; text protocol (GET/PUT/DELETE), 1024-byte headers, <code>size_t</code> framing, client half-close.</li>
-            <li>Non-blocking I/O with <strong>epoll</strong>; graceful SIGINT; up to <strong>2000</strong> clients at <strong>94.7%</strong> of stdlib efficiency.</li>
+            <li>TCP client + event-driven server; GET/PUT/DELETE protocol, non-blocking I/O with <strong>epoll</strong>.</li>
+            <li>Handled 2000 clients at <strong>94.7%</strong> stdlib efficiency.</li>
           </ul>
         </article>
-
         <article class="slide slide3">
           <h3><em>Vue Many Books</em>: Book Management System</h3>
           <ul>
-            <li>Full-stack app — <strong>Vue.js</strong> frontend, <strong>Express.js</strong> backend, tests via <strong>Cypress</strong>.</li>
-            <li>SQLite persistence, auto-complete, deployed on Google <strong>GCP</strong>.</li>
+            <li>Full-stack app — Vue.js frontend, Express.js backend, Cypress tests.</li>
+            <li>SQLite persistence, auto-complete, deployed on Google GCP.</li>
           </ul>
         </article>
       </div>
@@ -164,26 +159,50 @@
     </div>
   </section>
 
+  <!-- Background Image -->
+  <section id="gallery" class="stripe bg-image">
+    <h2>Gallery</h2>
+    <p class="center">A fixed-position background section with parallax effect.</p>
+  </section>
 
+  <!-- Modal -->
+  <section id="modal-demo" class="stripe container center">
+    <h2>BoringStuff</h2>
+    <button id="openModal" class="btn">View</button>
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <span id="closeModal" class="close">&times;</span>
+        <h3>Fun facts</h3>
+        <p>I am previously intended to pursue a physics major.</p>
+      </div>
+    </div>
+  </section>
 
-  
+  <!-- Video -->
+  <section id="video" class="stripe container center">
+    <h2>Demo Video</h2>
+  <video class="video" controls>
+    <source src="./assets/demo.mp4" type="video/mp4">
+   .
+  </video>
+  </section>
+
   <!-- Contact -->
   <section id="contact" class="stripe container center">
     <h2>Contact</h2>
     <p>
-      <i class="fa-solid fa-phone"></i> (217) 979-6503 &nbsp;&nbsp;·&nbsp;&nbsp;
+      <i class="fa-solid fa-phone"></i> (217) 979-6503 ·
       <i class="fa-solid fa-envelope"></i>
       <a href="mailto:yanzelu2@illinois.edu">yanzelu2@illinois.edu</a>
     </p>
     <p>
-      <a href="https://linkedin.com/in/clemrho" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-      &nbsp;&nbsp;
-      <a href="https://github.com/clemrho" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://linkedin.com/in/clemrho"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://github.com/clemrho"><i class="fa-brands fa-github"></i></a>
     </p>
     <p class="muted">© <span id="year"></span> Yanze Lu</p>
   </section>
 
-  <!-- Bundle entry (webpack) -->
+  <!-- Bundle entry -->
   <script src="index.js" defer></script>
 </body>
 </html>
