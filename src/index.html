@@ -1,13 +1,189 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>MP1</title>
-    </head>
-    <body>
-        <h1>Hello World! Welcome to MP1!</h1>
-        <img src="assets/image.jpg">
-    </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yanze (Clement) Lu — Portfolio</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Webpack will inject compiled CSS from main.scss via index.js -->
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="#hero">Yanze&nbsp;Lu</a>
+      <button class="hamburger" aria-label="Menu">☰</button>
+      <ul class="menu" id="menu">
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#education">Education</a></li>
+        <li><a class="nav-link" href="#experience">Experience</a></li>
+        <li><a class="nav-link" href="#projects">Projects</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="indicator" aria-hidden="true"></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="stripe hero">
+    <div class="centered">
+      <h1>Yanze (Clement) Lu</h1>
+      <p class="lead">CS &amp; Statistics @ UIUC • Systems, ML Systems, Full-stack</p>
+      <a href="#projects" class="btn">See Projects</a>
+    </div>
+  </section>
+
+  <!-- About -->
+<section id="about" class="stripe container">
+  <h2>About</h2>
+
+  <p class="intro">
+    I’m passionate about building reasoning-centric LLMs, optimizing distributed ML systems,
+    and turning research ideas into practical tools that run at scale.
+  </p>
+
+  <div class="about-grid">
+    <div class="card">
+      <h3>Focus</h3>
+      <p>
+        My focus lies at the intersection of large-scale systems and machine learning. 
+        I work on reasoning LLMs, ML systems, and systems programming, with particular 
+        attention to performance optimization, distributed training strategies, 
+        and reliable serving of large models in real-world environments. 
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>What I Do</h3>
+      <p>
+        I design and build retrieval-augmented reasoning pipelines, optimize HPC jobs 
+        for large-scale experiments, and develop efficient model compression and 
+        adaptation strategies such as Quantization-Aware Training (QAT) and LoRA. 
+        Beyond model work, I implement robust backends, APIs, and UI layers to 
+        ensure that research prototypes can be deployed into practical and scalable systems. 
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Interests</h3>
+      <p>
+        My interests extend to CUDA programming and AI4Science, where I explore how 
+        domain-specific scientific problems can be accelerated with machine learning. 
+        I am particularly intrigued by the use of parallel computing for 
+        large-scale simulations, as well as the application of AI in areas 
+        such as drug discovery, climate modeling, and computational physics. 
+      </p>
+    </div>
+  </div>
+</section>
+
+  <!-- Education -->
+  <section id="education" class="stripe alt container">
+    <h2>Education</h2>
+    <div>
+      <h3>University of Illinois Urbana-Champaign <small>— Champaign, IL</small></h3>
+      <p><em>B.S. in Computer Science &amp; Statistics; Minor in Electrical Engineering</em> • <strong>GPA: 3.93/4.0</strong> • <strong>Expected:</strong> May 2026</p>
+      <p><strong>Relevant Courses:</strong> Distributed Systems, Databases, ML Systems, Parallel Programming</p>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="stripe container">
+    <h2>Experience</h2>
+
+    <article class="card">
+      <h3>National Center for Supercomputing Applications (NCSA) <small>— Urbana, IL</small></h3>
+      <p><em>Machine Learning System Engineer Intern</em> • Jan 2025 – Present</p>
+      <ul>
+        <li>Designed retrieval-augmented reasoning modules with mixtures of scoring chains/trees and reward feedback; tuned RL jobs on HPC.</li>
+        <li>Extended hybrid Mamba-Transformer SSMs with test-time scaling on Delta supercomputing; validated multi-step reasoning gains.</li>
+        <li>Optimized serving with compression &amp; low-rank adapters; reduced GPU memory by <strong>28%</strong> and increased throughput by <strong>1.4×</strong> on H200-limited allocations.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>Agora <small>— Santa Clara / Shanghai (Hybrid)</small></h3>
+      <p><em>Backend Engineer Intern</em> • Jun 2023 – Jan 2024</p>
+      <ul>
+        <li>Built MongoDB-backed testing platform (PyMongo) eliminating redundant executions; accelerated <strong>23k+</strong> SDK test workflows by <strong>44%</strong>.</li>
+        <li>Automated large-scale data extraction/monitoring/analysis (Pandas/NumPy) across <strong>3k+</strong> audio quality &amp; latency runs.</li>
+        <li>Pruned test pipelines with staged evaluation, cutting redundant runs by <strong>85.6%</strong> and speeding features like AI noise suppression &amp; spatial audio.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>FOR Q-Lab @ UCSD <small>— San Diego, CA</small></h3>
+      <p><em>AI Infra Engineer Intern</em> • Jul 2023 – Dec 2023</p>
+      <ul>
+        <li>Reasoning pipelines with PyTorch Lightning + HF Transformers; achieved <strong>97.7%</strong> accuracy and <strong>1.25×</strong> divergence reduction vs baselines.</li>
+        <li>Automated multi-step eval (Game24, CUBE planning) with custom DataModules, reward functions, and trajectory-balance training.</li>
+        <li>Deployed QAT + LoRA for resource-constrained inference without performance loss; enabled real-time edge deployments.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- Projects (Carousel) -->
+  <section id="projects" class="stripe alt container">
+    <h2>Projects</h2>
+
+    <div class="carousel" role="region" aria-label="Project carousel">
+      <button class="ctrl prev" aria-label="Previous slide">&lt;</button>
+      <div class="track">
+        <article class="slide slide1">
+             
+          <h3><em>Better than Amazon</em>: RocketMQ High-Concurrency Messaging</h3>
+          <ul>
+            <li>E-commerce microservices at <strong>15k+ req/s</strong>, <strong>98.1%</strong> reliability for async workflows.</li>
+            <li>Lamport timestamps for causal ordering; Spring Boot + <strong>MyBatis</strong> + <strong>RocketMQ</strong> cut anomalies by <strong>32%</strong>.</li>
+          </ul>
+        </article>
+
+
+        <article class="slide slide2">
+          <h3><em>Magic Server</em>: Socket-based TCP File-Sharing</h3>
+          <ul>
+            <li>TCP client + event-driven server; text protocol (GET/PUT/DELETE), 1024-byte headers, <code>size_t</code> framing, client half-close.</li>
+            <li>Non-blocking I/O with <strong>epoll</strong>; graceful SIGINT; up to <strong>2000</strong> clients at <strong>94.7%</strong> of stdlib efficiency.</li>
+          </ul>
+        </article>
+
+        <article class="slide slide3">
+          <h3><em>Vue Many Books</em>: Book Management System</h3>
+          <ul>
+            <li>Full-stack app — <strong>Vue.js</strong> frontend, <strong>Express.js</strong> backend, tests via <strong>Cypress</strong>.</li>
+            <li>SQLite persistence, auto-complete, deployed on Google <strong>GCP</strong>.</li>
+          </ul>
+        </article>
+      </div>
+      <button class="ctrl next" aria-label="Next slide">&gt;</button>
+      <div class="dots" aria-label="Slide dots"></div>
+    </div>
+  </section>
+
+
+
+  
+  <!-- Contact -->
+  <section id="contact" class="stripe container center">
+    <h2>Contact</h2>
+    <p>
+      <i class="fa-solid fa-phone"></i> (217) 979-6503 &nbsp;&nbsp;·&nbsp;&nbsp;
+      <i class="fa-solid fa-envelope"></i>
+      <a href="mailto:yanzelu2@illinois.edu">yanzelu2@illinois.edu</a>
+    </p>
+    <p>
+      <a href="https://linkedin.com/in/clemrho" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      &nbsp;&nbsp;
+      <a href="https://github.com/clemrho" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    </p>
+    <p class="muted">© <span id="year"></span> Yanze Lu</p>
+  </section>
+
+  <!-- Bundle entry (webpack) -->
+  <script src="index.js" defer></script>
+</body>
 </html>
